@@ -6,3 +6,6 @@ Dependencias web: Leaflet 1.9.4 vía unpkg y teselas OpenStreetMap; requiere con
 Actualización v0.8.2: modos Fit, indicador individual y cobertura; controles de capas en panel lateral. Datos y puntuaciones idénticos a v0.8. Los indicadores son scores normalizados, no mediciones físicas. No se modifica Excel maestro.
 
 Actualización v0.8.3: comparador de hasta cuatro núcleos; radar limitado a indicadores comunes disponibles; tablas de scores, Fit, cobertura, intervalos y datos originales presentes en data.js. Sin cambios en datos ni Excel.
+
+
+v0.8.4: perfil personalizado, pesos no negativos normalizados por su suma. Fit parcial = suma ponderada de puntuaciones conocidas / peso conocido; cobertura = peso conocido / peso total; intervalo = suma ponderada / peso total hasta ese valor más el peso desconocido normalizado. Sin peso positivo o sin datos conocidos no hay fit. Núcleos sin habitantes no evaluables. No se modifican los datos ni los cuatro perfiles originales.
