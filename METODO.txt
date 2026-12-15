@@ -14,3 +14,5 @@ v0.8.4: perfil personalizado, pesos no negativos normalizados por su suma. Fit p
 v0.8.5a: contorno exterior de Navarra obtenido por unión geométrica de los 272 municipios IDENA (DIADMI_Pol_Municipio, EPSG:25830), simplificado a 15 m y convertido a WGS84. Trazo oscuro con halo blanco, independiente de las capas municipales. Vista inicial regional y botón para volver al piloto. Sin ampliación de puntuaciones.
 
  v0.8.5b: Demografía independiente: IDENA DIADMI_Pol_Municipio y ESTADI_Pol_EntidadPob, HABIT2015/HABIT2025. 272 municipios, 945 entidades; puntos representativos de polígonos, no domicilios. Variación porcentual N/D si base cero. Clases cartográficas experimentales; sin ampliar Fit ni comparador piloto.
+
+Corrección v0.8.5b.1: vista inicial explícita, encuadre fijo validado y contorno en pane estándar. Sin cambios de datos.
