@@ -9,3 +9,6 @@ Actualización v0.8.3: comparador de hasta cuatro núcleos; radar limitado a ind
 
 
 v0.8.4: perfil personalizado, pesos no negativos normalizados por su suma. Fit parcial = suma ponderada de puntuaciones conocidas / peso conocido; cobertura = peso conocido / peso total; intervalo = suma ponderada / peso total hasta ese valor más el peso desconocido normalizado. Sin peso positivo o sin datos conocidos no hay fit. Núcleos sin habitantes no evaluables. No se modifican los datos ni los cuatro perfiles originales.
+
+
+v0.8.5a: contorno exterior de Navarra obtenido por unión geométrica de los 272 municipios IDENA (DIADMI_Pol_Municipio, EPSG:25830), simplificado a 15 m y convertido a WGS84. Trazo oscuro con halo blanco, independiente de las capas municipales. Vista inicial regional y botón para volver al piloto. Sin ampliación de puntuaciones.
