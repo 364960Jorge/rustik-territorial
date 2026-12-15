@@ -16,3 +16,5 @@ v0.8.5a: contorno exterior de Navarra obtenido por unión geométrica de los 272
  v0.8.5b: Demografía independiente: IDENA DIADMI_Pol_Municipio y ESTADI_Pol_EntidadPob, HABIT2015/HABIT2025. 272 municipios, 945 entidades; puntos representativos de polígonos, no domicilios. Variación porcentual N/D si base cero. Clases cartográficas experimentales; sin ampliar Fit ni comparador piloto.
 
 Corrección v0.8.5b.1: vista inicial explícita, encuadre fijo validado y contorno en pane estándar. Sin cambios de datos.
+
+ v0.8.5b.2: sustituido contorno municipal reconstruido por REFERE_Lin_Navarra (IDENA, revisión 01/08/2026, escala 1:1.000.000). Transformación EPSG:25830 a EPSG:4326, redondeo a seis decimales, sin simplificación. Información geográfica propiedad del Gobierno de Navarra. CC BY 4.0. Sin halo, trazo 2,5 px; encuadre según límites oficiales.
