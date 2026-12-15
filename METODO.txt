@@ -18,3 +18,5 @@ v0.8.5a: contorno exterior de Navarra obtenido por unión geométrica de los 272
 Corrección v0.8.5b.1: vista inicial explícita, encuadre fijo validado y contorno en pane estándar. Sin cambios de datos.
 
  v0.8.5b.2: sustituido contorno municipal reconstruido por REFERE_Lin_Navarra (IDENA, revisión 01/08/2026, escala 1:1.000.000). Transformación EPSG:25830 a EPSG:4326, redondeo a seis decimales, sin simplificación. Información geográfica propiedad del Gobierno de Navarra. CC BY 4.0. Sin halo, trazo 2,5 px; encuadre según límites oficiales.
+
+ v0.8.5c: DENA 0103_t02.xlsx, año 2026, 45.978 registros, 268 municipios con registros; cruce por código municipal derivado de entidad IDENA. Asalariados mínimos: suma de límites inferiores de tramos, Ninguna=0, 250 o más=250. Total mínimo 133295. No representa empleo total, autónomos ni vacantes. Tasas por 1.000 habitantes con población 2025. Cuatro municipios sin registros se muestran N/D, no cero. Clases de mapa exploratorias. Solo agregados municipales, sin nombres ni direcciones individuales. No cambia Fit ni comparador.
