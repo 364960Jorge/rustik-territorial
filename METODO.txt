@@ -45,3 +45,6 @@ v0.8.8e: sustituye las tres fechas por medias diarias programadas del año natur
  v0.8.8e.3: referencias de población mediante marcadores DOM independientes; habitados ocultos en mapas por núcleos, deshabitados opcionales, nombres desde zoom 12. Sin cambios de datos.
 
 0.8.8e.4: contornos municipales en plano independiente por encima del relleno temático; la casilla controla los contornos, no los datos. Límite autonómico independiente.
+
+
+v0.8.8e.5: control municipal independiente, visibilidad del pane y estado explicito. Sin cambios de datos.
