@@ -39,3 +39,5 @@ Corrección v0.8.8a.1: capa independiente de los 945 núcleos regionales, difere
  v0.8.8d: Aforos IDENA, intensidad diaria total y pesada, clases descriptivas provisionales. Buscador: núcleos habitados, filtros simultáneos inclusivos, ausencia excluye solo si filtro activo, CSV con separador punto y coma. Datos municipales no equivalen a disponibilidad en núcleo. No modifica Fit.
 
 v0.8.8e: sustituye las tres fechas por medias diarias programadas del año natural 2027, incluyendo excepciones y festivos en su día de semana. Denominadores [261, 52, 52]. No son horarios vigentes en directo. Se eliminan destinos y primeras/últimas salidas. Capa de núcleos en pane independiente. Sidebar plegable.
+
+ v0.8.8e.2: campos alineados, anillos independientes de núcleos, frecuencias GTFS fuera del radio ocultas por defecto (222/945 evaluables). Sin cambios en datos.
