@@ -1,4 +1,4 @@
-/* RUSTIK 0.9.4 · Municipal analysis. */
+/* RUSTIK 1.0 · Municipal analysis. */
 (function(){
 "use strict";
 const d=window.RUSTIK,areas={"4":11.10763,"59":64.57931,"198":11.0978,"181":96.02086,"222":23.13599,"119":26.843,"127":8.39556,"133":7.29547,"143":10.43141,"196":9.14453,"901":1.39069,"258":1.0802,"16":1.90838,"34":4.32112,"37":5.73334,"71":26.70647,"90":26.1296,"102":23.82136,"73":14.38924,"140":16.93895,"256":21.31404,"252":39.22038,"174":8.94293,"82":47.04838,"21":5.07287,"95":26.91744,"111":43.40599,"113":43.41672,"115":21.23865,"116":8.72969,"63":11.99975,"81":23.82641,"134":30.97743,"147":8.44809,"210":38.82842,"211":15.09484,"187":7.99724,"264":5.64907,"33":8.18281,"83":2.20312,"112":21.1697,"129":15.01148,"178":59.38196,"184":3.3726,"225":6.41106,"240":15.08109,"221":8.60426,"265":11.86406,"3":20.90381,"55":6.86636,"85":13.63768,"123":37.94024,"162":6.86842,"245":20.60978,"126":42.3953,"148":4.98577,"253":5.08943,"19":13.13203,"186":23.99568,"138":11.03296,"130":9.90857,"46":8.44095,"13":46.83405,"52":6.07246,"69":85.27451,"168":22.16007,"170":2.80376,"172":22.50353,"188":15.71765,"203":27.97997,"209":91.69286,"263":18.0631,"175":14.39433,"135":46.52355,"177":4.42475,"182":6.42878,"228":21.70022,"30":16.80287,"39":5.98701,"79":14.11982,"25":52.50557,"26":17.90192,"212":12.66539,"47":25.44794,"48":2.95266,"61":7.35113,"66":40.23287,"243":11.42119,"68":63.14687,"229":5.62172,"94":19.25582,"234":11.86243,"110":56.28901,"230":17.68923,"145":16.58028,"146":14.75601,"43":11.0589,"173":10.91224,"7":8.35496,"907":5.10696,"154":19.4313,"100":10.3844,"192":40.08077,"45":14.04647,"18":24.09178,"197":7.10822,"223":14.86853,"9":47.94717,"131":52.02518,"44":11.69967,"233":3.82312,"89":9.44783,"244":10.46143,"12":36.26473,"204":11.25017,"11":43.00375,"159":56.89629,"150":96.22492,"80":33.31966,"185":115.02835,"247":58.19248,"137":27.97612,"216":68.34194,"904":3.52203,"213":8.99623,"190":4.4099,"125":18.02422,"160":8.78748,"231":12.80586,"35":12.26751,"96":8.7612,"32":66.42386,"70":18.44895,"27":14.31235,"151":21.31226,"257":23.59239,"246":9.22598,"183":19.74236,"24":13.30091,"199":23.46044,"31":12.0189,"122":3.8237,"58":19.23182,"217":50.13978,"220":34.27144,"179":33.40437,"195":82.31229,"101":34.04844,"51":22.37092,"10":26.80499,"124":54.05204,"75":3.68828,"56":16.57422,"8":18.62327,"54":38.7529,"166":32.77193,"205":42.33978,"239":7.54139,"2":14.66456,"249":49.8535,"155":19.02425,"200":48.02406,"103":46.55094,"259":16.63341,"14":8.80278,"87":3.91206,"139":49.97633,"905":5.42181,"167":39.30228,"76":46.47264,"92":144.2812,"99":13.20041,"248":44.6579,"49":82.31458,"38":66.89612,"93":29.26965,"165":77.95907,"97":15.3916,"91":41.80254,"78":36.69416,"236":96.57423,"232":215.6823,"903":2.68908,"226":10.32944,"53":13.1347,"171":60.11676,"242":59.42298,"255":13.13704,"144":107.76607,"149":58.33021,"22":30.23782,"156":65.23998,"132":59.60535,"241":141.58563,"260":93.44859,"176":13.37698,"152":97.96594,"108":67.1421,"906":5.61667,"106":22.04229,"261":22.22176,"67":97.28407,"251":78.48475,"250":35.41896,"207":21.22431,"60":2.1529,"262":14.14593,"180":6.26596,"238":18.54899,"77":81.07111,"117":91.35107,"72":37.33983,"1":4.95344,"908":6.61776,"189":19.61675,"17":61.5009,"153":55.19945,"105":43.22717,"114":10.25629,"157":45.675,"29":57.19491,"224":71.21941,"219":13.30751,"235":111.88192,"36":55.18873,"86":53.5012,"6":77.41201,"50":370.91873,"57":36.15661,"41":9.5771,"20":39.43243,"128":147.41151,"164":26.08068,"158":90.7172,"201":25.09453,"227":98.28999,"142":77.20093,"118":42.23336,"23":40.54193,"109":44.75297,"208":29.01838,"28":146.35617,"40":26.65028,"98":149.14917,"88":48.28877,"237":37.34341,"194":36.97838,"202":88.30797,"215":21.06375,"42":33.3002,"104":115.01275,"15":51.52732,"84":33.02088,"254":46.79959,"64":27.29325,"169":28.58106,"107":52.67257,"163":21.64491,"191":84.02927,"65":80.72434,"5":21.1326,"193":40.67055,"902":26.01503,"136":31.36436,"62":35.74016,"141":17.96073,"121":24.58487,"206":39.69975,"161":12.89323,"120":76.82008,"214":14.27576,"74":41.36686};
@@ -74,7 +74,7 @@ function withProfile(row,i){
 }
 function classify(row,filters){
  const failed=[],missing=[];
- if(filters.name&&!normalized(row.name).includes(normalized(filters.name)))failed.push('Nombre');
+ if(filters.municipalityCode?row.code!==filters.municipalityCode:filters.name&&!normalized(row.name).includes(normalized(filters.name)))failed.push('Nombre');
  for(const f of fields){
   const limit=filters[f.id];if(!finite(limit))continue;
   const v=row[f.key];
@@ -126,10 +126,12 @@ const planLabel=r=>r.planPresent===1?'Aprobación registrada':r.planPresent===0?
 const sorted=[...a.rows].sort((x,y)=>x.name.localeCompare(y.name,'es'));
 let chosen=[],result=null,filters={},profileIndex=0,municipalLayer=null,activeTab='Search',fichaCode=null,page=0;
 const pageSize=50;
+let selectedMunicipality=null,suggestions=[],activeSuggestion=-1;
+const nameInput=$('maName'),nameMenu=$('maNameMenu'),nameOptions=$('maNameOptions'),nameHint=$('maNameHint');
 const opts=sorted.map(r=>'<option value="'+esc2(r.code)+'">'+esc2(r.name)+'</option>').join('');
 $('maProfile').innerHTML=a.profiles.map((n,i)=>'<option value="'+i+'">'+esc2(n)+'</option>').join('');
 $('maMunicipality').innerHTML='<option value="">Selecciona un municipio…</option>'+opts;
-$('maFilterGroups').innerHTML=a.fieldGroups.map((g,i)=>'<details '+(i===0||i===1?'open':'')+'><summary>'+esc2(g.title)+'</summary><div class="ma-field-grid">'+g.fields.map(f=>'<label for="ma_'+f.id+'">'+esc2(f.label)+'<input type="number" step="any" id="ma_'+f.id+'" '+(finite(f.min)?'min="'+f.min+'" ':'')+(finite(f.max)?'max="'+f.max+'" ':'')+'placeholder="Sin filtro"></label>').join('')+(i===3?'<label for="maPlan">Planeamiento<select id="maPlan"><option value="">Sin filtro</option><option value="yes">Aprobación registrada</option><option value="no">Sin aprobación registrada</option></select></label><label for="maEvidence">Referencia institucional<select id="maEvidence"><option value="">Sin filtro</option><option value="yes">Con referencia documentada</option></select></label>':'')+'</div></details>').join('');
+$('maFilterGroups').innerHTML=a.fieldGroups.map((g,i)=>'<details '+(i===0||i===1?'open':'')+'><summary>'+esc2(g.title)+'</summary><div class="ma-field-grid">'+g.fields.map(f=>'<label for="ma_'+f.id+'">'+'<span class="ma-field-label">'+esc2(f.label)+'</span><input type="number" step="any" id="ma_'+f.id+'" '+(finite(f.min)?'min="'+f.min+'" ':'')+(finite(f.max)?'max="'+f.max+'" ':'')+'placeholder="Sin filtro"></label>').join('')+(i===3?'<label for="maPlan"><span class="ma-field-label">Planeamiento</span><select id="maPlan"><option value="">Sin filtro</option><option value="yes">Aprobación registrada</option><option value="no">Sin aprobación registrada</option></select></label><label for="maEvidence"><span class="ma-field-label">Referencia institucional</span><select id="maEvidence"><option value="">Sin filtro</option><option value="yes">Con referencia documentada</option></select></label>':'')+'</div></details>').join('');
 $('maCompareSlots').innerHTML=Array.from({length:4},(_,i)=>'<label for="maSlot'+i+'">Municipio '+(i+1)+'<select id="maSlot'+i+'"><option value="">Sin seleccionar</option>'+opts+'</select></label>').join('');
 const slots=Array.from({length:4},(_,i)=>$('maSlot'+i));
 function syncCompare(){
@@ -137,6 +139,7 @@ function syncCompare(){
  $('maCompareCount').textContent=chosen.length;
 }
 function setTab(tab){
+ if(tab!=='Search')hideSuggestions();
  activeTab=tab;
  for(const k of ['Search','Compare','Ficha']){$('ma'+k).hidden=k!==tab;$('maTab'+k).setAttribute('aria-selected',String(k===tab))}
  if(tab==='Search'&&!result)run();
@@ -159,8 +162,49 @@ slots.forEach((s,i)=>s.onchange=()=>{
  if(prev){if(next)chosen[i]=next;else chosen.splice(i,1)}else if(next&&chosen.length<4)chosen.push(next);
  syncCompare();renderCompare();renderResults();
 });
+function hideSuggestions(){
+ nameMenu.hidden=true;nameInput.setAttribute('aria-expanded','false');nameInput.removeAttribute('aria-activedescendant');activeSuggestion=-1;suggestions=[];
+}
+function renderSuggestions(){
+ const q=a.normalized(nameInput.value.trim());
+ if(!q){hideSuggestions();return}
+ const matches=sorted.filter(r=>a.normalized(r.name).includes(q));
+ // Prefer names beginning with the typed text; the rest retain alphabetical order.
+ matches.sort((x,y)=>Number(a.normalized(y.name).startsWith(q))-Number(a.normalized(x.name).startsWith(q)));
+ suggestions=matches.slice(0,10);activeSuggestion=-1;nameInput.removeAttribute('aria-activedescendant');
+ nameOptions.innerHTML=suggestions.map((r,i)=>'<div id="maNameOption'+i+'" class="ma-name-option" role="option" aria-selected="false" data-suggestion="'+i+'">'+esc2(r.name)+'</div>').join('');
+ nameHint.textContent=matches.length===0?'No se han encontrado municipios.':matches.length>10?'Escribe más caracteres para acotar '+matches.length+' coincidencias.':'';
+ nameMenu.hidden=false;nameInput.setAttribute('aria-expanded','true');
+}
+function highlightSuggestion(index){
+ activeSuggestion=index;
+ for(let i=0;i<suggestions.length;i++)$('maNameOption'+i).setAttribute('aria-selected',String(i===index));
+ const id='maNameOption'+index;nameInput.setAttribute('aria-activedescendant',id);
+ $(id).scrollIntoView?.({block:'nearest'});
+}
+function chooseSuggestion(i){
+ const r=suggestions[i];if(!r)return;
+ nameInput.value=r.name;selectedMunicipality=r;hideSuggestions();run();
+}
+nameInput.addEventListener('input',()=>{selectedMunicipality=null;renderSuggestions()});
+nameInput.addEventListener('focus',()=>{if(!selectedMunicipality)renderSuggestions()});
+nameInput.addEventListener('blur',hideSuggestions);
+nameInput.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!nameMenu.hidden){e.preventDefault();e.stopPropagation();hideSuggestions();return}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  if(nameMenu.hidden)renderSuggestions();
+  if(!suggestions.length)return;
+  e.preventDefault();
+  const next=activeSuggestion===-1?(e.key==='ArrowDown'?0:suggestions.length-1):(activeSuggestion+(e.key==='ArrowDown'?1:-1)+suggestions.length)%suggestions.length;
+  highlightSuggestion(next);return;
+ }
+ if(e.key==='Enter'&&!nameMenu.hidden&&activeSuggestion>=0){e.preventDefault();chooseSuggestion(activeSuggestion)}
+});
+nameOptions.addEventListener('pointerdown',e=>{if(e.target.closest('[data-suggestion]'))e.preventDefault()});
+nameOptions.addEventListener('click',e=>{const el=e.target.closest('[data-suggestion]');if(el)chooseSuggestion(Number(el.dataset.suggestion))});
 function readFilters(){
- const f={name:$('maName').value.trim(),plan:$('maPlan').value,evidence:$('maEvidence').value};
+ const f={name:nameInput.value.trim(),plan:$('maPlan').value,evidence:$('maEvidence').value};
+ if(selectedMunicipality&&selectedMunicipality.name===f.name)f.municipalityCode=selectedMunicipality.code;
  for(const item of a.fields){
   const el=$('ma_'+item.id);
   if(el.validity&&el.validity.badInput)throw Error('Introduce un número válido para '+item.label+'.');
@@ -174,7 +218,7 @@ function readFilters(){
 }
 function criteriaText(f){
  const out=[];
- if(f.name)out.push('nombre: '+f.name);
+ if(f.name)out.push((f.municipalityCode?'municipio: ':'nombre: ')+f.name);
  for(const i of a.fields)if(finite(f[i.id]))out.push(i.label+' '+nfmt(f[i.id],2));
  if(f.plan)out.push('planeamiento '+(f.plan==='yes'?'con aprobación':'sin aprobación')+' registrado');
  if(f.evidence)out.push('referencia institucional documentada');
@@ -182,7 +226,7 @@ function criteriaText(f){
 }
 function refreshApplied(){page=0;result=a.search(filters,profileIndex,$('maSort').value);renderResults()}
 function run(){
- try{const next=readFilters();if(JSON.stringify(next)!==JSON.stringify(filters)&&municipalLayer)clearMap();filters=next;$('maError').textContent='';refreshApplied();return true}
+ try{hideSuggestions();const next=readFilters();if(JSON.stringify(next)!==JSON.stringify(filters)&&municipalLayer)clearMap();filters=next;$('maError').textContent='';refreshApplied();return true}
  catch(e){$('maError').textContent=e.message;return false}
 }
 function renderResults(){
@@ -213,7 +257,7 @@ $('maPrev').onclick=()=>{if(page>0){page--;renderResults()}};
 $('maNext').onclick=()=>{if(result&&page<Math.ceil((result.match.length+result.pending.length)/pageSize)-1){page++;renderResults()}};
 $('maRural').onclick=()=>{$('ma_popMax').value='5000';$('ma_densityMax').value='100';run()};
 $('maReset').onclick=()=>{
- $('maName').value='';$('maPlan').value='';$('maEvidence').value='';a.fields.forEach(f=>$('ma_'+f.id).value='');run();clearMap();
+ nameInput.value='';selectedMunicipality=null;hideSuggestions();$('maPlan').value='';$('maEvidence').value='';a.fields.forEach(f=>$('ma_'+f.id).value='');run();clearMap();
 };
 function syncProfile(index){
  if(index===profileIndex||!a.profiles[index])return;
@@ -345,7 +389,8 @@ function exportRows(rr,filename,extra=[]){
 $('maExport').onclick=()=>{if(!run())return;const rr=[...result.match,...($('maIncludePending').checked?result.pending:[])];if(!rr.length){$('maError').textContent='No hay resultados para exportar.';return}exportRows(rr,'RUSTIK_municipios_candidatos.csv',[['statusText','Estado'],['missingText','Criterios pendientes'],['criteria','Filtros aplicados']])};
 $('maCompareExport').onclick=()=>{const rr=getCompare();if(!rr.length){$('maCompareStatus').textContent='Selecciona municipios.';return}exportRows(rr,'RUSTIK_comparativa_municipal.csv')};
 $('maFichaExport').onclick=()=>{if(!fichaCode){$('maFichaStatus').textContent='Selecciona un municipio.';return}exportRows([a.withProfile(a.byCode.get(fichaCode),profileIndex)],'RUSTIK_ficha_'+fichaCode+'.csv')};
-$('maClose').onclick=()=>modal.close();
+$('maClose').onclick=()=>{hideSuggestions();modal.close()};
+modal.addEventListener('close',hideSuggestions);
 $('maTabSearch').onclick=()=>setTab('Search');$('maTabCompare').onclick=()=>setTab('Compare');$('maTabFicha').onclick=()=>setTab('Ficha');
 $('openMunicipalAnalysis').onclick=()=>open(activeTab);
 // Expose a narrow test surface for deterministic control logic, without private data.
