@@ -124,7 +124,8 @@ const texts={match:'Coincide',pending:'Pendiente de verificar',excluded:'No cump
 const evidenceLabel=r=>r.institutionalScope||'N/D · sin referencia disponible';
 const planLabel=r=>r.planPresent===1?'Aprobación registrada':r.planPresent===0?'Sin aprobación registrada':'N/D';
 const sorted=[...a.rows].sort((x,y)=>x.name.localeCompare(y.name,'es'));
-let chosen=[],result=null,filters={},profileIndex=0,municipalLayer=null,activeTab='Search',fichaCode=null;
+let chosen=[],result=null,filters={},profileIndex=0,municipalLayer=null,activeTab='Search',fichaCode=null,page=0;
+const pageSize=50;
 const opts=sorted.map(r=>'<option value="'+esc2(r.code)+'">'+esc2(r.name)+'</option>').join('');
 $('maProfile').innerHTML=a.profiles.map((n,i)=>'<option value="'+i+'">'+esc2(n)+'</option>').join('');
 $('maMunicipality').innerHTML='<option value="">Selecciona un municipio…</option>'+opts;
@@ -138,6 +139,7 @@ function syncCompare(){
 function setTab(tab){
  activeTab=tab;
  for(const k of ['Search','Compare','Ficha']){$('ma'+k).hidden=k!==tab;$('maTab'+k).setAttribute('aria-selected',String(k===tab))}
+ if(tab==='Search'&&!result)run();
  if(tab==='Compare')renderCompare();
  if(tab==='Ficha')renderFicha();
  if(modal.open)modal.scrollTop=0;
@@ -178,7 +180,7 @@ function criteriaText(f){
  if(f.evidence)out.push('referencia institucional documentada');
  return out.join(' · ')||'Sin filtros';
 }
-function refreshApplied(){result=a.search(filters,profileIndex,$('maSort').value);renderResults()}
+function refreshApplied(){page=0;result=a.search(filters,profileIndex,$('maSort').value);renderResults()}
 function run(){
  try{const next=readFilters();if(JSON.stringify(next)!==JSON.stringify(filters)&&municipalLayer)clearMap();filters=next;$('maError').textContent='';refreshApplied();return true}
  catch(e){$('maError').textContent=e.message;return false}
@@ -191,7 +193,13 @@ function renderResults(){
   const selected=chosen.includes(r.code);
   return '<tr class="'+(group==='pending'?'ma-pending-row':'')+'"><td><button class="ma-name-button" type="button" data-ficha="'+esc2(r.code)+'">'+esc2(r.name)+'</button>'+(group==='pending'?'<small>Falta: '+esc2(r.missing.join(', '))+'</small>':'')+'</td><td>'+nfmt(r.pop2025,0)+'</td><td>'+nfmt(r.density)+'</td><td>'+nfmt(r.vacant,0)+'</td><td>'+nfmt(r.functional)+'</td><td><b>'+nfmt(r.opportunity)+'</b></td><td>'+val(r.coverage,'%')+'</td><td><button class="ma-add" type="button" data-choose="'+esc2(r.code)+'" aria-label="'+(selected?'Retirar ':'Comparar ')+esc2(r.name)+'">'+(selected?'✓ Añadido':'+ Comparar')+'</button></td></tr>';
  }).join('');
- const group=(key,label)=>'<tr class="ma-group-row '+(key==='pending'?'ma-group-pending':'')+'"><td colspan="8">'+label+' ('+result[key].length+')</td></tr>'+tableRows(result[key],key);
+ const total=result.match.length+result.pending.length,lastPage=Math.max(0,Math.ceil(total/pageSize)-1);
+ page=Math.max(0,Math.min(page,lastPage));
+ const start=page*pageSize,end=Math.min(total,start+pageSize),parts={match:result.match.slice(start,end),pending:result.pending.slice(Math.max(0,start-result.match.length),Math.max(0,end-result.match.length))};
+ $('maPagination').hidden=total===0;
+ $('maPageText').textContent=total?'Mostrando '+(start+1)+'–'+end+' de '+total+' municipios · mapa y CSV: sin límite de página':'';
+ $('maPrev').disabled=page===0;$('maNext').disabled=page===lastPage;
+ const group=(key,label)=>!parts[key].length?'':'<tr class="ma-group-row '+(key==='pending'?'ma-group-pending':'')+'"><td colspan="8">'+label+' ('+result[key].length+')</td></tr>'+tableRows(parts[key],key);
  $('maResults').innerHTML='<table class="ma-table"><thead><tr><th>Municipio</th><th>Hab. 2025</th><th>Hab./km²</th><th>Vacías INE</th><th>Funcional</th><th>Opportunity</th><th>Cobertura</th><th>Selección</th></tr></thead><tbody>'+group('match','Coinciden con los criterios')+group('pending','Pendientes de verificar')+'</tbody></table>'+(result.match.length+result.pending.length===0?'<p class="ma-note">No quedan municipios con los filtros introducidos.</p>':'');
 }
 $('maResults').addEventListener('click',e=>{
@@ -201,11 +209,19 @@ $('maResults').addEventListener('click',e=>{
 });
 $('maForm').addEventListener('submit',e=>{e.preventDefault();run()});
 $('maSort').onchange=refreshApplied;
+$('maPrev').onclick=()=>{if(page>0){page--;renderResults()}};
+$('maNext').onclick=()=>{if(result&&page<Math.ceil((result.match.length+result.pending.length)/pageSize)-1){page++;renderResults()}};
 $('maRural').onclick=()=>{$('ma_popMax').value='5000';$('ma_densityMax').value='100';run()};
 $('maReset').onclick=()=>{
  $('maName').value='';$('maPlan').value='';$('maEvidence').value='';a.fields.forEach(f=>$('ma_'+f.id).value='');run();clearMap();
 };
-$('maProfile').onchange=()=>{profileIndex=Number($('maProfile').value)||0;refreshApplied();renderCompare();renderFicha();if(municipalLayer){clearMap();$('maActionStatus').textContent='Perfil cambiado: vuelve a mostrar los resultados en el mapa.'}};
+function syncProfile(index){
+ if(index===profileIndex||!a.profiles[index])return;
+ profileIndex=index;$('maProfile').value=String(index);
+ if(result)refreshApplied();if(activeTab==='Compare')renderCompare();if(activeTab==='Ficha')renderFicha();
+ if(municipalLayer){clearMap();$('maActionStatus').textContent='Perfil cambiado: vuelve a mostrar los resultados en el mapa.'}
+}
+$('maProfile').onchange=()=>{const index=Number($('maProfile').value)||0;syncProfile(index);strategyProfile.value=String(profileIndex);applyStrategyProfile();if(mode.value==='opportunity')drawDemo()};
 function showFicha(code){
  if(!a.byCode.has(code))return;
  fichaCode=code;$('maMunicipality').value=code;$('maFichaStatus').textContent='';open('Ficha');
@@ -331,9 +347,9 @@ $('maCompareExport').onclick=()=>{const rr=getCompare();if(!rr.length){$('maComp
 $('maFichaExport').onclick=()=>{if(!fichaCode){$('maFichaStatus').textContent='Selecciona un municipio.';return}exportRows([a.withProfile(a.byCode.get(fichaCode),profileIndex)],'RUSTIK_ficha_'+fichaCode+'.csv')};
 $('maClose').onclick=()=>modal.close();
 $('maTabSearch').onclick=()=>setTab('Search');$('maTabCompare').onclick=()=>setTab('Compare');$('maTabFicha').onclick=()=>setTab('Ficha');
-$('openMunicipalAnalysis').onclick=()=>{if(!result)run();open(activeTab)};
+$('openMunicipalAnalysis').onclick=()=>open(activeTab);
 // Expose a narrow test surface for deterministic control logic, without private data.
 for(const el of [$('demoDetail'),$('map')])el.addEventListener('click',e=>{const b=e.target.closest?.('button[data-ma-ficha]');if(b){e.preventDefault();e.stopPropagation();showFicha(b.dataset.maFicha)}},true);
-window.RUSTIK.analysisUI={run,showFicha,getCompare,drawMap,clearMap,getResult:()=>result,getChosen:()=>[...chosen]};
-syncCompare();run();renderFicha();
+window.RUSTIK.analysisUI={run,showFicha,getCompare,drawMap,clearMap,syncProfile,getResult:()=>result,getChosen:()=>[...chosen]};
+syncCompare();
 })();
